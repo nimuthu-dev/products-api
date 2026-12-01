@@ -30,6 +30,7 @@ public class ProductService {
     }
 
     public void deleteProduct(Long id) {
+        getProductById(id);
         repository.delete(id);
     }
 
