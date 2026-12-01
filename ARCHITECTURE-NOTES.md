@@ -31,7 +31,7 @@ The products are only kept in memory, which keeps the project simple but means a
 | LO | Evidence | Status |
 |---|---|---|
 | LO1 | Private fields with checks in Product.setPrice and applyDiscount; abstract Product with DigitalProduct and PhysicalProduct; getSummary() overridden and used through List<Product>; Discountable interface | Done |
-| LO2 | GlobalExceptionHandler gives 404; POST gives 201; constructor injection everywhere. DELETE still returns 200 instead of 204 | Not sure |
+| LO2 | GlobalExceptionHandler gives 404; POST gives 201; DELETE gives 204; constructor injection everywhere | Done |
 | LO3 | Three layers with no violations (layer audit above); ProductRepository interface; 20 passing tests with Mockito. No @WebMvcTest yet | Missing |
 | LO4 | Architecture rationale above; TESTING-NOTES.md. Sustainability and ethics points not written yet | Missing |
 | LO5 | docs/diagrams/class-diagram.png, docs/diagrams/post-sequence.png, docs/images Swagger screenshots, one commit per activity | Done |
@@ -40,4 +40,4 @@ The products are only kept in memory, which keeps the project simple but means a
 
 1. Add one @WebMvcTest for GET /products/{id} (found and 404) — by 5 Dec 2026
 2. Write the sustainability and ethics points (after Lecture 10) — by 10 Dec 2026
-3. Ask my tutor if DELETE should return 204 instead of 200, and change it if needed — by 8 Dec 2026
+3. ~~Make DELETE return 204~~ — done

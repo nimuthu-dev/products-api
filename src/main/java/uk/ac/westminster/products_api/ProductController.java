@@ -38,8 +38,9 @@ public class ProductController {
     }
 
     @Operation(summary = "Delete a product by ID",
-               description = "Deletes the product with this id. Responds 404 Not Found if no product has this id.")
+               description = "Deletes the product with this id. Responds 204 No Content, or 404 Not Found if no product has this id.")
     @DeleteMapping("/products/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
