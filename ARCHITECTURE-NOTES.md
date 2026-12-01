@@ -11,3 +11,17 @@
 - G — Pass. The only fields in the controller and service are final collaborators. The only data is the store map inside the repository.
 
 I also changed POST /products to return 201 Created instead of 200, because it creates a new product.
+
+## Architecture rationale
+
+### 1. The architecture
+The app uses three layers. ProductController only deals with HTTP requests, ProductService holds the rules (like the price and discount checks and the not-found error), and InMemoryProductRepository stores the products behind the ProductRepository interface. GlobalExceptionHandler turns errors into status codes.
+
+### 2. Why it is a good design
+ProductService only knows the ProductRepository interface, which it gets through its constructor, so the rules and the storage are loosely coupled. Each class also has one job, so the classes are easy to read and change. The two patterns used are Dependency Injection and Repository.
+
+### 3. Evidence
+The sequence diagram (docs/diagrams/post-sequence.png) shows POST /products going through every layer and returning 201. The class diagram (docs/diagrams/class-diagram.png) shows the service pointing at the interface. ProductServiceTest replaces the repository with a Mockito mock, and the layer audit above shows no layer is skipped.
+
+### 4. Trade-off
+The products are only kept in memory, which keeps the project simple but means all data is lost when the app restarts. To use a database I would write a new class that implements ProductRepository, and ProductService would not need to change.
