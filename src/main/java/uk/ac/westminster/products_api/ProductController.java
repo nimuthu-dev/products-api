@@ -1,6 +1,7 @@
 package uk.ac.westminster.products_api;
 
 import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,8 +30,9 @@ public class ProductController {
     }
 
     @Operation(summary = "Create a digital product",
-               description = "Saves a new digital product and returns it with its new id. The id in the request is ignored.")
+               description = "Saves a new digital product and returns it with its new id. Responds 201 Created. The id in the request is ignored.")
     @PostMapping("/products")
+    @ResponseStatus(HttpStatus.CREATED)
     public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
