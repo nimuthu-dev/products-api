@@ -87,4 +87,25 @@ class ProductServiceTest {
 
         verify(repository, never()).delete(any());
     }
+
+    @Test
+    void shouldFindProductsByName() {
+        when(repository.findAll()).thenReturn(List.of(ebook, monitor));
+
+        List<Product> result = service.findByName("Mon");
+
+        assertEquals(1, result.size());
+        assertEquals("Monitor", result.get(0).getName());
+    }
+
+    @Test
+    void shouldReturnSummaryForEveryProduct() {
+        when(repository.findAll()).thenReturn(List.of(ebook, monitor));
+
+        List<String> result = service.getAllSummaries();
+
+        assertEquals(2, result.size());
+        assertEquals("Digital: E-book | Download: /dl/1", result.get(0));
+        assertEquals("Physical: Monitor | Weight: 5.4kg", result.get(1));
+    }
 }
